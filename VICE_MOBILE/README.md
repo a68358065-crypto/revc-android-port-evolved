@@ -26,7 +26,11 @@ Debug APK is uploaded as an Actions artifact after a successful build.
 - [x] CI build workflow added
 - [ ] First CI build verified
 - [ ] Baseline APK obtained
-- [ ] Renderer/source audit completed
+- [x] Renderer/source audit completed
 - [ ] VICE MOBILE launcher/import UI integrated
 - [ ] Mali-G57 performance tested
 
+
+## Latest audit
+
+See [`AUDIT_01_ANDROID_RENDERER.md`](./AUDIT_01_ANDROID_RENDERER.md). Key caution: the existing render-scale UI is disabled and its Java native method declarations were not matched to implementations in the audited JNI bridge. Do not enable that control before tracing/implementing the native engine path.
