@@ -1,0 +1,45 @@
+name: VICE MOBILE Android Build
+
+on:
+  push:
+    branches: [ "vice-mobile-dev" ]
+    paths:
+      - 'android/launcher/**'
+      - 'src/**'
+      - 'cmake/**'
+      - 'VICE_MOBILE/**'
+      - '.github/workflows/vice-mobile-ci.yml'
+  pull_request:
+    branches: [ "vice-mobile-dev" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android/launcher
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: vice-mobile-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
