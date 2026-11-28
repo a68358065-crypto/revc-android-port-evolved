@@ -1,0 +1,41 @@
+{
+  "profile_name": "Xiaomi Note 14S - Mali-G57 MC2",
+  "status": "initial-target-profile; values are starting hypotheses, not benchmark results",
+  "device": {
+    "manufacturer": "Xiaomi",
+    "model": "Note 14S",
+    "gpu": "Mali-G57 MC2",
+    "os": "HyperOS 3",
+    "root": false
+  },
+  "renderer": {
+    "preferred_api": "OpenGL ES",
+    "fallback_policy": "use engine-supported fallback only",
+    "resolution_scale_start": 0.85,
+    "resolution_scale_min": 0.65,
+    "resolution_scale_max": 1.0,
+    "scale_step": 0.05
+  },
+  "frame_rate": {
+    "initial_cap_fps": 30,
+    "target_test_caps_fps": [30, 45, 60],
+    "adaptive_frame_pacing": "not implemented"
+  },
+  "quality": {
+    "shadows": "low_or_engine_default",
+    "post_effects": "disable_if_supported",
+    "texture_quality": "keep_asset_default_until_memory_test",
+    "draw_distance": "baseline_then_profile"
+  },
+  "validation": [
+    "cold_launch",
+    "menu_navigation",
+    "new_game_start",
+    "walking_and_camera",
+    "vehicle_driving",
+    "combat_and_effects",
+    "audio",
+    "save_load",
+    "thermal_10_minute_session"
+  ]
+}
